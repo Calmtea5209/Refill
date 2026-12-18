@@ -1,0 +1,7 @@
+build/
+results/
+third_party/*
+!third_party/README.md
+data/
+*.log
+*.ptx
