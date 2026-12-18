@@ -29,6 +29,19 @@ The scripts reproduce every number in the paper.
 - CUDA 12.8 or newer for the default `ARCH` (12.6 works with `ARCH="89 90"`; the paper used 13.5 on the 4090 and 12.6 on the H100), a C++17 host compiler and Python 3.
 - `git`, `curl` and `unzip`, to fetch the third-party code.
 
+## Hardware and environment used in the paper
+
+| | RTX 4090 machine | H100 machine |
+|---|---|---|
+| GPU | NVIDIA GeForce RTX 4090, 24 GB (25.3 GB usable), PCIe 4.0 x16 | NVIDIA H100 80GB HBM3 (SXM5, 700 W), ECC on |
+| Host CPU | Intel Xeon w5-3435X, 32 threads | Intel Xeon Platinum 8480+ |
+| OS | Ubuntu 24.04.5 LTS | Linux cluster node |
+| Driver | 580.178.04 | 550.127.08 |
+| CUDA | 13.5 | 12.6 (V12.6.85) |
+| CUB | CCCL 3.5.0 | CCCL 3.5.0 |
+
+All runs use default clocks and power limits and -O3, with no other programs on the GPU. All programs use one GPU except `twogpu`, which uses two H100s.
+
 ## Build
 
 ```bash
